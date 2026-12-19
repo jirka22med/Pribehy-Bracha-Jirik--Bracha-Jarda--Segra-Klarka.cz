@@ -373,6 +373,7 @@ footer {
 }
 
 /* ---------- Respektuj nastavení "omezit pohyb" ---------- */
+/* 
 @media (prefers-reduced-motion: reduce) {
     html::before,
     html::after {
@@ -389,3 +390,4 @@ footer {
         transition: none;
     }
 }
+*/
