@@ -1,0 +1,60 @@
+/* ===== KONTEJNER PRO OBRÁZKY PŘÍBĚHŮ (vlož na konec style.css) ===== */
+.obrazek-kontejner {
+    /* >>> TADY SI NASTAVÍŠ PEVNOU VELIKOST OBRÁZKU <<< */
+    --obr-sirka: 250px;
+    --obr-vyska: 290px;
+
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #0a1a24;
+    border: 2px solid #47c2ff;
+    border-radius: 14px;
+    box-shadow:
+        0 0 12px rgba(71, 194, 255, 0.35),
+        inset 0 0 18px rgba(71, 194, 255, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.obrazek-kontejner:hover {
+    box-shadow:
+        0 0 22px rgba(71, 194, 255, 0.6),
+        inset 0 0 22px rgba(71, 194, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Samotný obrázek z https odkazu - pevná velikost, bez ořezu */
+.obrazek-kontejner img {
+    display: block;
+    width: var(--obr-sirka);
+    height: var(--obr-vyska);
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(71, 194, 255, 0.05);
+}
+
+/* Volitelný popisek pod obrázkem
+   použití: <div class="obrazek-popisek">Text</div> uvnitř kontejneru */
+.obrazek-popisek {
+    margin-top: 8px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #47c2ff;
+    letter-spacing: 0.5px;
+}
+
+/* Mobily */
+@media (max-width: 600px) {
+    .obrazek-kontejner {
+        margin: 14px auto;
+        padding: 5px;
+        border-radius: 10px;
+    }
+}

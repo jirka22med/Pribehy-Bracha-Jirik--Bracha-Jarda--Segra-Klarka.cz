@@ -1,1 +1,2 @@
-# Pribehy-Bracha-Jirik--Bracha-Jarda.cz
+# Pribehy-posadek-Enerprise
+Příbehy posadek Enerprise
