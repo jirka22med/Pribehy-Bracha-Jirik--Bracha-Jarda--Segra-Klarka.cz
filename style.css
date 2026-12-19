@@ -1,225 +1,391 @@
+/* ============================================================
+   ROZDĚLENÝ MĚSÍC - style-nova.css
+   Směr: Kronika (tmavá fantasy kniha) + vánoční LED řetěz
+   Používá stejné třídy jako původní style.css, HTML se nemění.
+   Barvy: levá polovina = oheň (červená), pravá polovina = led (modrá),
+          stříbrná = Klárka, koruna, aktivní kapitola.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ---------- Barvy a písma ---------- */
+:root {
+    --noc: #05070d;
+    --plamen: #ff5a36;
+    --zhava: #ff9a3c;
+    --led: #47c2ff;
+    --stribro: #e8f1ff;
+    --pergamen: #e8dfc8;
+
+    --font-nadpis: 'Cinzel', Georgia, 'Times New Roman', serif;
+    --font-text: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+
+/* ---------- Pozadí: noc, měsíc, šev uprostřed, dvě poloviny ---------- */
+html {
+    color-scheme: dark;
+    background:
+        radial-gradient(circle 260px at 50% 170px, rgba(232, 241, 255, 0.10), transparent 72%),
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(232, 241, 255, 0.10) 50%, transparent calc(50% + 1px)),
+        linear-gradient(90deg, rgba(150, 30, 15, 0.32) 0%, rgba(150, 30, 15, 0) 40%, rgba(10, 70, 120, 0) 60%, rgba(10, 70, 120, 0.32) 100%),
+        var(--noc);
+    background-attachment: fixed;
+}
+
 body {
-            background-color: #000;
-            color: goldenrod;
-            font-family: Consolas, monaco, monospace;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 23px;
-        }
-
-        h1 {
-            color: #FFD700;
-            text-shadow: 0 0 10px #FFD700, 0 0 20px #FF8C00, 0 0 30px #FF4500;
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        /* Kontejner pro kapitoly */
-        .kapitoly-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 0 15px;
-        }
-
-        /* Styl pro řádek kapitol */
-        .kapitoly-radek {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 15px;
-        }
-
-        /* Styl pro nadpis řádku */
-        .radek-nazev {
-            width: 100%;
-            text-align: left;
-            margin-bottom: 5px;
-            color: #00FF7F;
-            font-weight: bold;
-            text-shadow: 0 0 5px #00FF7F;
-            text-align: center;
-        }
-
-        /* Kombinace tvých stylů pro tlačítka s mým návrhem pro úspornější rozložení */
-        .button {
-            background-color: green;
-            color: white;
-            border: 2px solid #00FF00;
-            border-radius: 5px;
-            padding: 5px 10px;
-            margin: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            min-width: 40px;
-            text-align: center;
-            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-            font-family: 'Arial', sans-serif;
-        }
-
-        .button:hover {
-            background-color: #00FF00;
-            color: black;
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #1E90FF, 0 0 30px #00BFFF;
-        }
-
-        .button.active {
-            background-color: red;
-            color: white;
-            border-color: #FFD700;
-            box-shadow: 0 0 10px #FFD700, 0 0 20px #FF8C00;
-        }
-
-        .chapter {
-            display: none;
-            max-width: 1200px;
-            padding: 20px;
-            background-color: #222;
-            box-shadow: 0 0 20px #FFD700;
-            margin-top: 20px;
-        }
-
-        .chapter.active {
-            display: block;
-        }
-
-        footer {
-            margin-top: 30px;
-            color: #00FF7F;
-            text-align: center;
-            padding: 20px 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            box-shadow: 0 -2px 10px rgba(255, 215, 0, 0.5);
-            font-size: 14px;
-            border-radius: 5px;
-            letter-spacing: 0.2px;
-            width: 100%;
-        }
-
-        footer a {
-            color: #FFD700;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        footer a:hover {
-            color: #1E90FF;
-            text-decoration: underline;
-        }
-
-        /* Media query pro menší obrazovky */
-        @media (max-width: 768px) {
-            body {
-                font-size: 18px;
-                padding: 10px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            .button {
-                padding: 4px 8px;
-                font-size: 14px;
-                min-width: 35px;
-                margin: 2px;
-            }
-
-            .chapter {
-                padding: 15px;
-            }
-
-            footer {
-                font-size: 12px;
-            }
-        }
-        /* Přímé centrování ovládacích prvků */
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding: 15px;
-  margin: 20px auto; /* Centrování pomocí auto margins */
-  background-color: rgba(0, 0, 50, 0.7);
-  border-radius: 10px;
-  border: 2px solid #00A8FF;
-  box-shadow: 0 0 15px #00A8FF, inset 0 0 10px rgba(0, 168, 255, 0.3);
-  max-width: 600px;
-  width: fit-content; /* Šířka dle obsahu */
-}
-
-/* Základní styl pro všechna tlačítka */
-.controls button {
-  background: linear-gradient(to bottom, #003366, #001933);
-  color: #00FFFF;
-  border: 1px solid #00A8FF;
-  border-radius: 5px;
-  padding: 8px 16px;
-  font-family: 'Arial', sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-shadow: 0 0 5px rgba(0, 255, 255, 0.7);
-  box-shadow: 0 0 8px rgba(0, 168, 255, 0.5);
-  min-width: 120px;
-  margin: 0; /* Reset margin */
-}
-
-/* Styl pro tlačítko při najetí myší */
-.controls button:hover {
-  background: linear-gradient(to bottom, #0066CC, #004C99);
-  transform: translateY(-2px);
-  box-shadow: 0 0 15px rgba(0, 168, 255, 0.8);
-}
-
-/* Styl pro aktivní tlačítko (když je stisknuté) */
-.controls button:active {
-  transform: translateY(1px);
-  box-shadow: 0 0 5px rgba(0, 168, 255, 0.6);
-}
-
-/* Specifické styly pro jednotlivá tlačítka */
-.character-btn {
-  background: linear-gradient(to bottom, #4B0082, #2E0854) !important;
-  border-color: #9370DB !important;
-}
-
-.play-btn {
-  background: linear-gradient(to bottom, #006400, #004D00) !important;
-  border-color: #00FF00 !important;
-}
-
-.pause-btn {
-  background: linear-gradient(to bottom, #8B4500, #663300) !important;
-  border-color: #FFA500 !important;
-}
-
-.stop-btn {
-  background: linear-gradient(to bottom, #8B0000, #660000) !important;
-  border-color: #FF0000 !important;
-}
-
-/* Media query pro menší obrazovky */
-@media (max-width: 768px) {
-  .controls {
+    margin: 0;
+    padding: 46px 0 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    background: transparent;
+    color: var(--pergamen);
+    font-family: var(--font-text);
+    font-size: 21px;
+    line-height: 1.55;
+    display: flex;
     flex-direction: column;
-    width: 90%; /* Na mobilech zabere 90% šířky */
-    max-width: 300px;
-  }
-  
-  .controls button {
+    align-items: center;
+}
+
+::selection {
+    background: rgba(255, 154, 60, 0.35);
+    color: #fff;
+}
+
+/* ---------- Padající sníh (pravá, ledová půlka) ---------- */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    right: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle 2px at 40px 50px, rgba(255, 255, 255, 0.9) 0 60%, transparent 100%),
+        radial-gradient(circle 3px at 160px 180px, rgba(255, 255, 255, 0.8) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 270px 110px, rgba(220, 238, 255, 0.9) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 30px 90px, rgba(255, 255, 255, 0.8) 0 60%, transparent 100%),
+        radial-gradient(circle 3px at 120px 30px, rgba(220, 238, 255, 0.85) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 180px 160px, rgba(255, 255, 255, 0.9) 0 60%, transparent 100%);
+    background-size: 320px 320px, 320px 320px, 320px 320px, 210px 210px, 210px 210px, 210px 210px;
+    animation: snih 24s linear infinite;
+}
+
+@keyframes snih {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 0 320px, 0 320px, 0 320px, 0 210px, 0 210px, 0 210px; }
+}
+
+/* ---------- Stoupající jiskry (levá, ohnivá půlka) ---------- */
+html::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 50%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle 2px at 50px 200px, rgba(255, 154, 60, 0.95) 0 60%, transparent 100%),
+        radial-gradient(circle 3px at 150px 60px, rgba(255, 90, 54, 0.9) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 240px 140px, rgba(255, 190, 100, 0.95) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 40px 40px, rgba(255, 154, 60, 0.9) 0 60%, transparent 100%),
+        radial-gradient(circle 3px at 100px 150px, rgba(255, 90, 54, 0.85) 0 60%, transparent 100%),
+        radial-gradient(circle 2px at 160px 90px, rgba(255, 190, 100, 0.9) 0 60%, transparent 100%);
+    background-size: 300px 300px, 300px 300px, 300px 300px, 190px 190px, 190px 190px, 190px 190px;
+    animation: jiskry 18s linear infinite;
+}
+
+@keyframes jiskry {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 0 -300px, 0 -300px, 0 -300px, 0 -190px, 0 -190px, 0 -190px; }
+}
+
+/* ---------- Vánoční LED řetěz nahoře (dvě sady žárovek blikají střídavě) ---------- */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 34px;
+    z-index: 1000;
+    pointer-events: none;
+    background-repeat: no-repeat, repeat-x, repeat-x, repeat-x, repeat-x;
+    background-size: 100% 2px, 240px 34px, 240px 34px, 240px 34px, 240px 34px;
+    background-position: 0 7px, 0 0, 0 0, 0 0, 0 0;
+}
+
+/* Sada A: ledová modrá a stříbrná */
+body::before {
+    background-image:
+        linear-gradient(#3a2e22, #3a2e22),
+        radial-gradient(circle 5px at 30px 15px, #8fdcff 0 65%, transparent 100%),
+        radial-gradient(circle 17px at 30px 15px, rgba(71, 194, 255, 0.55), transparent),
+        radial-gradient(circle 5px at 150px 15px, #ffffff 0 65%, transparent 100%),
+        radial-gradient(circle 17px at 150px 15px, rgba(232, 241, 255, 0.5), transparent);
+    animation: ledA 2.8s ease-in-out infinite;
+}
+
+/* Sada B: ohnivá červená a oranžová */
+body::after {
+    background-image:
+        linear-gradient(#3a2e22, #3a2e22),
+        radial-gradient(circle 5px at 90px 15px, #ff7a55 0 65%, transparent 100%),
+        radial-gradient(circle 17px at 90px 15px, rgba(255, 90, 54, 0.55), transparent),
+        radial-gradient(circle 5px at 210px 15px, #ffbf6e 0 65%, transparent 100%),
+        radial-gradient(circle 17px at 210px 15px, rgba(255, 154, 60, 0.5), transparent);
+    animation: ledB 2.8s ease-in-out infinite;
+}
+
+@keyframes ledA {
+    0%, 45%   { opacity: 1; }
+    55%, 100% { opacity: 0.18; }
+}
+
+@keyframes ledB {
+    0%, 45%   { opacity: 0.18; }
+    55%, 100% { opacity: 1; }
+}
+
+/* ---------- Hlavní nadpis ---------- */
+h1 {
+    margin: 18px 16px 10px;
+    font-family: var(--font-nadpis);
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-align: center;
+    background: linear-gradient(90deg, var(--zhava) 0%, var(--stribro) 50%, var(--led) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(232, 241, 255, 0.25));
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: min(420px, 70%);
+    height: 2px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, var(--plamen), var(--stribro), var(--led));
+}
+
+/* Druhý nadpis uvnitř kontejneru kapitol (Jardův řádek) je jen podnadpis */
+.kapitoly-container h1 {
+    margin: 14px 0 4px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #bfe6ff;
+    filter: none;
+}
+
+.kapitoly-container h1::after {
+    display: none;
+}
+
+/* ---------- Kontejner s tlačítky kapitol ---------- */
+.kapitoly-container {
+    box-sizing: border-box;
     width: 100%;
-    margin: 5px 0;
-    padding: 10px;
-  }
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.kapitoly-radek {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+/* Popisek řádku: první ohnivý, druhý ledový */
+.radek-nazev {
+    width: 100%;
+    margin: 12px 0 8px;
+    text-align: center;
+    font-family: var(--font-nadpis);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--zhava);
+    text-shadow: 0 0 8px rgba(255, 90, 54, 0.45);
+}
+
+.radek-nazev ~ .radek-nazev {
+    color: var(--led);
+    text-shadow: 0 0 8px rgba(71, 194, 255, 0.45);
+}
+
+/* ---------- Tlačítka kapitol ---------- */
+.button {
+    --barva: var(--plamen);
+    --tmava: #1d0b09;
+    min-width: 44px;
+    margin: 0;
+    padding: 6px 12px;
+    font-family: var(--font-nadpis);
+    font-weight: 500;
+    font-size: 16px;
+    text-align: center;
+    color: var(--stribro);
+    background: linear-gradient(180deg, var(--tmava), var(--noc));
+    border: 1px solid var(--barva);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+/* Druhý řádek (Jarda) je ledový */
+.kapitoly-radek ~ .kapitoly-radek .button {
+    --barva: var(--led);
+    --tmava: #082033;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px var(--barva), 0 0 4px var(--barva);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--stribro);
+    outline-offset: 3px;
+}
+
+/* Aktivní kapitola: stříbrná jako Klárka, mezi ohněm a ledem */
+.button.active {
+    color: #0b0e14;
+    background: linear-gradient(180deg, #ffffff, #c9d8ea);
+    border-color: var(--stribro);
+    box-shadow: 0 0 12px var(--stribro), 0 0 26px var(--barva);
+}
+
+/* ---------- Kapitola jako stránka kroniky ---------- */
+.chapter {
+    display: none;
+    box-sizing: border-box;
+    width: min(calc(100% - 24px), 760px);
+    margin: 22px 12px 30px;
+    padding: 28px 30px 34px;
+    background: linear-gradient(180deg, rgba(14, 18, 28, 0.94), rgba(8, 10, 16, 0.96));
+    border: 1px solid rgba(232, 241, 255, 0.28);
+    outline: 1px solid rgba(232, 241, 255, 0.14);
+    outline-offset: -9px;
+    box-shadow:
+        -18px 0 36px -14px rgba(255, 90, 54, 0.45),
+        18px 0 36px -14px rgba(71, 194, 255, 0.45),
+        0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.chapter.active {
+    display: block;
+}
+
+/* Oddělovače "--" */
+.chapter h2 {
+    margin: 1.1em 0 0.5em;
+    text-align: center;
+    font-family: var(--font-nadpis);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+    color: rgba(232, 223, 200, 0.4);
+}
+
+/* Název epizody */
+.chapter > h2:first-child {
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: 0.05em;
+    color: var(--stribro);
+    text-shadow: 0 0 16px rgba(232, 241, 255, 0.25);
+}
+
+/* Podnadpis "Dva bráchové, jedno pouto" */
+.chapter > h2:nth-of-type(2) {
+    margin-top: 0.3em;
+    font-family: var(--font-text);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: rgba(232, 223, 200, 0.75);
+}
+
+/* Text kapitoly: každý řádek je samostatné <p>, proto zarovnané na střed jako verše */
+.chapter p {
+    margin: 0.15em 0;
+    text-align: center;
+}
+
+/* ---------- Patička ---------- */
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    color: rgba(232, 223, 200, 0.6);
+    background: rgba(5, 7, 13, 0.85);
+    border-top: 1px solid rgba(232, 241, 255, 0.2);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Mobily ---------- */
+@media (max-width: 768px) {
+    body {
+        padding-top: 42px;
+        font-size: 18px;
+    }
+
+    .chapter {
+        padding: 22px 16px 26px;
+    }
+
+    .chapter > h2:first-child {
+        font-size: 1.4rem;
+    }
+
+    .button {
+        min-width: 38px;
+        padding: 5px 9px;
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+/* ---------- Respektuj nastavení "omezit pohyb" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html::before,
+    html::after {
+        animation: none;
+    }
+
+    body::before,
+    body::after {
+        animation: none;
+        opacity: 1;
+    }
+
+    .button {
+        transition: none;
+    }
 }
