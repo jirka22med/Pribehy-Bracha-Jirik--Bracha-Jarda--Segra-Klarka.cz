@@ -191,7 +191,7 @@ h1::after {
 }
 
 .kapitoly-container h1::after {
-    display: none;
+    display: block;
 }
 
 /* ---------- Kontejner s tlačítky kapitol ---------- */
@@ -298,6 +298,7 @@ h1::after {
 .chapter h2 {
     margin: 1.1em 0 0.5em;
     text-align: center;
+    text-align-last: center;
     font-family: var(--font-nadpis);
     font-weight: 400;
     font-size: 1rem;
@@ -326,10 +327,18 @@ h1::after {
     color: rgba(232, 223, 200, 0.75);
 }
 
-/* Text kapitoly: každý řádek je samostatné <p>, proto zarovnané na střed jako verše */
+/* Text kapitoly: řádky <p> mezi oddělovači "--" plynou jako jeden odstavec, jako v knize */
+.chapter {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+     
+}
+
 .chapter p {
-    margin: 0.15em 0;
-    text-align: center;
+    display: inline;
+    margin: 0;
 }
 
 /* ---------- Patička ---------- */
@@ -373,8 +382,7 @@ footer {
 }
 
 /* ---------- Respektuj nastavení "omezit pohyb" ---------- */
-/* 
-@media (prefers-reduced-motion: reduce) {
+/*@media (prefers-reduced-motion: reduce) {
     html::before,
     html::after {
         animation: none;
